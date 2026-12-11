@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM ResearcHER | 12 Days of STEM Opportunities</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f5eb;
+  color: #243d32;
+}
+
+header {
+  background: #123d32;
+  color: #fff9e9;
+  text-align: center;
+  padding: 48px 20px;
+  border-bottom: 5px solid #c9a85b;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 8px 0;
+}
+
+header p {
+  color: #e8d6a5;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.day-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.day-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.day-heading p {
+  color: #68766c;
+}
+
+.opportunities {
+  display: grid;
+  gap: 15px;
+}
+
+.opportunity {
+  background: white;
+  border: 1px solid #e4dfd1;
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  text-align: left;
+  color: #243d32;
+  width: 100%;
+  transition: transform .2s, border-color .2s;
+}
+
+.opportunity:hover {
+  transform: translateY(-3px);
+  border-color: #c9a85b;
+}
+
+.opportunity h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.opportunity p {
+  margin: 0;
+  color: #68766c;
+  line-height: 1.5;
+}
+
+.open-label {
+  display: inline-block;
+  margin-top: 13px;
+  color: #27704d;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.details {
+  display: none;
+  background: white;
+  border: 1px solid #e4dfd1;
+  border-radius: 14px;
+  padding: 25px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.details.active { display: block; }
+
+.details h2 {
+  font-family: Georgia, serif;
+}
+
+.details h3 {
+  margin-top: 22px;
+  color: #24543e;
+}
+
+.details a {
+  color: #246b49;
+  font-weight: bold;
+}
+
+.details li { margin-bottom: 6px; }
+
+.back-button {
+  background: #123d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #68766c;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header h1 { font-size: 29px; }
+  .day-heading h2 { font-size: 26px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <p>STEM RESEARCHER · DECEMBER 2026</p>
+  <h1>12 Days of STEM Opportunities</h1>
+  <p>Inspiring Curiosity. Creating Opportunities.</p>
+  <p>Your holiday guide to research, internships, competitions, and more!</p>
+</header>
+
+<main>
+  <section class="day-heading">
+    <h2>Day 1 🎄</h2>
+    <p>December 12 · 3 Opportunities</p>
+    <p>Select an opportunity below to learn more!</p>
+  </section>
+
+  <section class="opportunities" id="opportunityList">
+
+    <button class="opportunity" onclick="showOpportunity(0)">
+      <h3>01 · Stanford Summer Research Program (SIMR)</h3>
+      <p>Stanford University · 8 Weeks · Medical Research</p>
+      <span class="open-label">VIEW OPPORTUNITY →</span>
+    </button>
+
+    <button class="opportunity" onclick="showOpportunity(1)">
+      <h3>02 · USC Summer Programs</h3>
+      <p>University of Southern California · 4 Weeks · In Person</p>
+      <span class="open-label">VIEW OPPORTUNITY →</span>
+    </button>
+
+    <button class="opportunity" onclick="showOpportunity(2)">
+      <h3>03 · Future M.D.s+ in STEM Winter Camp</h3>
+      <p>MedSTEMPowered · 4 Days · Online</p>
+      <span class="open-label">VIEW OPPORTUNITY →</span>
+    </button>
+
+  </section>
+
+  <section class="details" id="details">
+    <div id="detailsContent"></div>
+    <button class="back-button" onclick="goBack()">← Back to opportunities</button>
+  </section>
+</main>
+
+<footer>
+  <p>STEM ResearcHER</p>
+  <p>Inspiring Curiosity. Creating Opportunities.</p>
+</footer>
+
+<script>
+const opportunities = [
+
+{
+title: "Stanford Summer Research Program (SIMR)",
+host: "Stanford University",
+length: "8 weeks",
+category: "Medical Research",
+
+description: "SIMR gives high school students the chance to work on real medical and science research projects alongside Stanford researchers. Students gain hands-on research experience and learn more about different areas of science.",
+
+eligibility: [
+"High school juniors and seniors.",
+"Must be at least 16 years old by June 2027.",
+"Must be a U.S. citizen or permanent resident."
+],
+
+dates: [
+"Applications open: December 18, 2026.",
+"Application deadline: Late February 2027."
+],
+
+cost: null,
+extra: null,
+link: "https://med.stanford.edu/simr.html"
+},
+
+{
+title: "USC Summer Programs",
+host: "University of Southern California",
+length: "4 weeks",
+category: "College-Level Summer Program",
+
+description: "USC Summer Programs lets high school students experience college-level classes at the University of Southern California. Students can choose from different subjects, learn from USC professors, take part in hands-on activities, and earn college credit.",
+
+eligibility: [
+"High school students who have completed 9th grade by June 2027.",
+"Students taking challenging high school classes.",
+"Students who can attend the full four-week program."
+],
+
+dates: [
+"Program dates: June 21 – July 16, 2027.",
+"International application deadline: March 12, 2027.",
+"U.S. application deadline: May 7, 2027."
+],
+
+cost: [
+"Application fee: $85."
+],
+
+extra: [
+"Students can apply to up to three courses but can only take one.",
+"Classes last around 5–6 hours each day.",
+"The program takes place in person in Los Angeles, California.",
+"International students must arrange travel and may need a student visa."
+],
+
+link: "https://studyat.usc.edu/portal/summer_programs"
+},
+
+{
+title: "Future M.D.s+ in STEM Winter Camp",
+host: "MedSTEMPowered",
+length: "4 days",
+category: "Online Medical STEM Camp",
+
+description: "This four-day online camp introduces students to medicine, healthcare, and science. Students can learn from doctors, nurses, and scientists, join workshops, and learn about medical research and real patient cases.",
+
+eligibility: [
+"Students of all grade levels and backgrounds.",
+"Mainly designed for high school and early college students."
+],
+
+dates: [
+"Camp dates: December 27–30, 2026.",
+"Daily time: 12:00 PM – 3:30 PM.",
+"Application deadline: December 15, 2026.",
+"Orientation: December 21, 2026, at 7:00 PM EST."
+],
+
+cost: [
+"Application fee: Free.",
+"Early bird program fee: $105.",
+"Regular program fee: $115."
+],
+
+extra: [
+"Only 150 students will be accepted.",
+"An optional case study competition offers gift card prizes of $50, $25, and $15.",
+"Students who attend all sessions, with one allowed absence, can earn a Certificate of Completion and virtual guest speaker shadowing hours.",
+"The program is online, but accepted students must pay the program fee."
+],
+
+link: "https://docs.google.com/forms/d/e/1FAIpQLSdbNpjaLbS_zpKj7_05da7_QZGvxraTgl0wdS1CCVr-ln4kkA/viewform?pli=1"
+}
+
+];
+
+function showOpportunity(index) {
+  const item = opportunities[index];
+
+  let html = `
+    <h2>${item.title}</h2>
+    <p><strong>Host:</strong> ${item.host}</p>
+    <p><strong>Length:</strong> ${item.length}</p>
+    <p><strong>Type:</strong> ${item.category}</p>
+
+    <h3>What is it?</h3>
+    <p>${item.description}</p>
+
+    <h3>Who can apply?</h3>
+    <ul>${item.eligibility.map(x => `<li>${x}</li>`).join("")}</ul>
+
+    <h3>Important dates</h3>
+    <ul>${item.dates.map(x => `<li>${x}</li>`).join("")}</ul>
+  `;
+
+  if (item.cost) {
+    html += `<h3>Cost</h3><ul>${item.cost.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  }
+
+  if (item.extra) {
+    html += `<h3>Important things to know</h3><ul>${item.extra.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  }
+
+  html += `<h3>Learn more and apply</h3>
+    <p><a href="${item.link}" target="_blank" rel="noopener noreferrer">Visit the official program page →</a></p>`;
+
+  document.getElementById("detailsContent").innerHTML = html;
+  document.getElementById("opportunityList").style.display = "none";
+  document.getElementById("details").classList.add("active");
+  document.querySelector(".day-heading").style.display = "none";
+}
+
+function goBack() {
+  document.getElementById("details").classList.remove("active");
+  document.getElementById("opportunityList").style.display = "grid";
+  document.querySelector(".day-heading").style.display = "block";
+}
+</script>
+
+</body>
+</html>
